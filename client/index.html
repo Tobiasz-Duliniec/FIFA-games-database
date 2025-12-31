@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>FIFA games database</title>
+		<meta name="author" value="Tobiasz Duliniec">
+		<link rel="stylesheet" href="/style.css">
+		<link rel="icon" type="image/x-icon" href="/favicon.ico">
+		<script src="/functions.js" type="text/javascript" defer></script>
+	</head>
+	<body>
+		<h1>FIFA games database</h1>
+		<div id="search">
+			<div>
+				<label for="country_search_query">Country name</label>
+				<input type="text" placeholder="country name" id="country_search_query">
+				<button onclick="findCountry(document.getElementById('country_search_query').value)">Search</button>
+			</div>
+		</div>
+		<div id="addForm">
+			<h2>Add game</h2>
+			<div>
+				<!-- zmiana na form sprawia, że w Firefoxie nie działa -->
+				<label for="date">Date</label>
+				<input type="date" id="date">
+				<label for="country_1">Country 1</label>
+				<input type="text" id="country_1" placeholder="country 1">
+				<label for="country_1_goals">Country 1 goals</label>
+				<input type="number" id="country_1_goals">
+				<label for="country_2">Country 2</label>
+				<input type="text" id="country_2" placeholder="country 2">
+				<label for="country_2_goals">Country 2 goals</label>
+				<input type="number" id="country_2_goals">
+				<button onclick="sendData()">Send</button>
+			</div>
+		</div>
+		<div id="matches">
+			<noscript>JavaScript is required to use this site.</noscript>
+		</div>
+		<footer>
+			<p><a href="/api-docs/">API docs</a></p>
+		</footer>
+	</body>
+</html>

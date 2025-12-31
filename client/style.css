@@ -1,0 +1,60 @@
+#addForm, #search{
+	display: grid;
+	place-items: center;
+}
+
+body{
+	background: lightblue;
+}
+
+footer{
+	background: aliceblue;
+	border-radius: 2em;
+	border-style: solid;
+	margin: 1em;
+	text-align: center;
+}
+
+h1{
+	text-align: center;
+}
+
+#matches{
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-evenly;
+}
+
+.matchInfo *:not(button){
+	margin: 1em;
+}
+
+.matchInfo button:active{
+	border-radius: 0 0 2em 2em;
+	border-bottom: solid 4px #DCDCDC !important;
+	border-left: solid 4px #DCDCDC !important;
+	border-right: solid 4px #DCDCDC !important;
+	background-color: #DCDCDC;
+	width: 100%;
+}
+
+.matchInfo button{
+	border-radius: 0 0 2em 2em;
+	border-bottom: solid 4px #696969;
+	border-left: solid 4px #696969;
+	border-right: solid 4px #696969;
+	border-top: solid 3px #696969;
+	background-color: #DCDCDC;
+	padding: 1em;
+	width: 100%;
+}
+
+.matchInfo{
+	background: aliceblue;
+	border-radius: 2em;
+	border-style: solid;
+	flex-basis: 25%;
+	justify-content: space-evenly;
+	margin: 1em;
+}

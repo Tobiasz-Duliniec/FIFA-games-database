@@ -1,0 +1,221 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1",
+    "title": "FIFA match REST API documentation",
+    "description": "Documentation for REST API"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/matches": {
+      "get": {
+        "description": "Returns info about all matches",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "string",
+                    "example": "69349040b5dc32a142c301bf"
+                  },
+                  "date": {
+                    "type": "string",
+                    "example": "2018-08-12"
+                  },
+                  "countryA": {
+                    "type": "string",
+                    "example": "Austria"
+                  },
+                  "countryA_goals": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "countryB": {
+                    "type": "string",
+                    "example": "Poland"
+                  },
+                  "countryB_goals": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "description": "Adds a new match",
+        "parameters": [
+          {
+            "name": "match",
+            "description": "Details of a match to add",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "example": "2025-12-04"
+                },
+                "countryA": {
+                  "type": "string",
+                  "example": "Poland"
+                },
+                "countryA_goals": {
+                  "type": "number",
+                  "example": 1
+                },
+                "countryB": {
+                  "type": "string",
+                  "example": "Germany"
+                },
+                "countryB_goals": {
+                  "type": "number",
+                  "example": 0
+                }
+              }
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "example": "2014-07-08"
+                },
+                "countryA": {
+                  "type": "string",
+                  "example": "Germany"
+                },
+                "countryA_goals": {
+                  "type": "number",
+                  "example": 7
+                },
+                "countryB": {
+                  "type": "string",
+                  "example": "Brazil"
+                },
+                "countryB_goals": {
+                  "type": "number",
+                  "example": 1
+                },
+                "_id": {
+                  "type": "string",
+                  "example": "6934a356f37416dc667b379d"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches/{country}": {
+      "get": {
+        "description": "Returns info about all matches of a certain country",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "_id": {
+                    "type": "string",
+                    "example": "69348932b5dc32a142c301be"
+                  },
+                  "date": {
+                    "type": "string",
+                    "example": "2014-07-08"
+                  },
+                  "countryA": {
+                    "type": "string",
+                    "example": "Germany"
+                  },
+                  "countryA_goals": {
+                    "type": "number",
+                    "example": 7
+                  },
+                  "countryB": {
+                    "type": "string",
+                    "example": "Brazil"
+                  },
+                  "countryB_goals": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matches/{matchid}": {
+      "delete": {
+        "description": "Deletes a match with a specified ID",
+        "parameters": [
+          {
+            "name": "matchid",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID of a match that should be deleted"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "acknowledged": {
+                  "type": "boolean",
+                  "example": true
+                },
+                "deletedCount": {
+                  "type": "number",
+                  "example": 1
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
